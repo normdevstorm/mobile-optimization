@@ -4,7 +4,6 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-        
         {
             "name": "mobile_optimization",
             "request": "launch",
@@ -24,6 +23,28 @@
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"
-        }
+        },
+        {
+        "name": "chrome-direct",
+        "request": "launch",
+        "type": "dart",
+                    "flutterMode": "profile",
+
+        "args": [
+                            "--enable-vm-service",
+          "-d",
+          "chrome",
+          "--web-renderer",
+          "html",
+          "--web-port",
+          "10000",
+          "--web-browser-flag",
+          "--disable-web-security",
+          "--web-browser-flag",
+          "--disable-features=VizDisplayCompositor",
+          "--web-browser-flag",
+          "--user-data-dir=/tmp/chrome_dev_session"
+        ]
+      },
     ]
 }

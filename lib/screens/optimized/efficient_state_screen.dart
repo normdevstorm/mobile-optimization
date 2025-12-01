@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../widgets/performance_metrics_panel.dart';
 import '../../widgets/rebuild_tracker_widget.dart';
 import '../../widgets/rebuild_stats_overlay.dart';
+import '../../widgets/optimization_info_card.dart';
 import '../../models/list_item_model.dart';
 import '../../providers/items_provider.dart';
 
@@ -60,7 +61,7 @@ class _EfficientStateScreenState extends State<EfficientStateScreen> {
                   const PerformanceMetricsPanel(
                     screenName: 'State Management (Optimized)',
                   ),
-                const _OptimizationsCard(),
+                OptimizationInfoCard.optimized(),
                 const _FilterBar(), // ✅ Only rebuilds filter bar
                 const Expanded(
                   child: _OptimizedList(), // ✅ Selective item rebuilds
@@ -71,48 +72,6 @@ class _EfficientStateScreenState extends State<EfficientStateScreen> {
           // Rebuild stats overlay
           const RebuildStatsOverlay(),
         ],
-      ),
-    );
-  }
-}
-
-/// Optimizations info card
-class _OptimizationsCard extends StatelessWidget {
-  const _OptimizationsCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.all(8),
-      color: Colors.green[50],
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.check_circle, color: Colors.green[700]),
-                const SizedBox(width: 8),
-                Text(
-                  'Efficient State Management',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.green[700],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '• Provider with Selector for granular rebuilds\n'
-              '• Only changed items rebuild\n'
-              '• Filter changes don\'t rebuild items\n'
-              '• 95%+ less rebuilds!',
-              style: TextStyle(fontSize: 12, color: Colors.green[900]),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -260,7 +219,7 @@ class _OptimizedListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     // ✅ GOOD: Only rebuilds when THIS specific item's VALUES change
     return RebuildTracker(
-      name: 'ListItem_$itemId',
+      name: 'EfficientListItem_$itemId',
       child: Selector<ItemsProvider, ListItemModel>(
         selector: (context, provider) => provider.getItem(itemId),
         shouldRebuild: (previous, current) {

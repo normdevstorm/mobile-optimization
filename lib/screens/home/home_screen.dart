@@ -10,7 +10,8 @@ enum OptimizationCategory {
   memoryManagement('Memory Management', 'Memory leak prevention'),
   stateManagement('State Management', 'Efficient state updates'),
   animations('Animations', 'Smooth animation performance'),
-  buildOptimization('Build Optimization', 'Widget rebuild optimization');
+  buildOptimization('Build Optimization', 'Widget rebuild optimization'),
+  asyncIsolate('Isolate & Async', 'Blocking vs Non-blocking computations');
 
   final String title;
   final String description;
@@ -192,6 +193,10 @@ class _HomeScreenState extends State<HomeScreen> {
         icon = Icons.build;
         color = Colors.indigo;
         break;
+      case OptimizationCategory.asyncIsolate:
+        icon = Icons.workspaces;
+        color = Colors.red;
+        break;
     }
 
     return Card(
@@ -322,6 +327,15 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: const Text('Optimized'),
           ),
+          // Add isolate option for animations
+          if (category == OptimizationCategory.animations)
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/animation-isolate-optimized');
+              },
+              child: const Text('With Isolates'),
+            ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
@@ -358,6 +372,10 @@ class _HomeScreenState extends State<HomeScreen> {
         break;
       case OptimizationCategory.buildOptimization:
         route = isOptimized ? '/build-optimized' : '/build-non-optimized';
+        break;
+      case OptimizationCategory.asyncIsolate:
+        route =
+            isOptimized ? '/computation-optimized' : '/computation-blocking';
         break;
     }
 

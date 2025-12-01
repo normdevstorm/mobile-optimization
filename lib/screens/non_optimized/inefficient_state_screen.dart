@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../widgets/performance_metrics_panel.dart';
 import '../../widgets/rebuild_tracker_widget.dart';
-import '../../widgets/rebuild_stats_overlay.dart';
+import '../../widgets/optimization_info_card.dart';
 import '../../models/list_item_model.dart';
 
 /// Non-optimized state management with global setState
@@ -122,7 +122,7 @@ class _InefficientStateScreenState extends State<InefficientStateScreen> {
                   const PerformanceMetricsPanel(
                     screenName: 'State Management (Non-Optimized)',
                   ),
-                _buildIssuesCard(),
+                OptimizationInfoCard.nonOptimized(),
                 _buildFilterBar(),
                 Expanded(
                   // ❌ BAD: ListView (not builder) + all widgets rebuild on any change
@@ -148,44 +148,8 @@ class _InefficientStateScreenState extends State<InefficientStateScreen> {
             ),
           ),
           // Rebuild stats overlay
-          const RebuildStatsOverlay(),
+          // const RebuildStatsOverlay(),
         ],
-      ),
-    );
-  }
-
-  Widget _buildIssuesCard() {
-    return Card(
-      margin: const EdgeInsets.all(8),
-      color: Colors.red[50],
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.warning, color: Colors.red[700]),
-                const SizedBox(width: 8),
-                Text(
-                  'Inefficient State Management',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.red[700],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '• Global setState() rebuilds ALL 1000+ widgets\n'
-              '• Tapping like on ONE item rebuilds EVERYTHING\n'
-              '• Changing filter rebuilds ENTIRE list\n'
-              '• No selective rebuilding',
-              style: TextStyle(fontSize: 12, color: Colors.red[900]),
-            ),
-          ],
-        ),
       ),
     );
   }
