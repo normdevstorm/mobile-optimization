@@ -254,18 +254,38 @@ class _OptimizedListItem extends StatelessWidget {
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Text('${item.likeCount} likes'),
-              trailing: IconButton(
-                icon: Icon(
-                  item.isLiked ? Icons.favorite : Icons.favorite_border,
-                  color: item.isLiked ? Colors.red : Colors.grey,
-                ),
-                onPressed: () {
-                  // ✅ GOOD: Only this item will rebuild
-                  context.read<ItemsProvider>().toggleLike(itemId);
-                },
-              ),
+              // ✅ GOOD: Separate widget for like button - only this rebuilds
+              trailing: _LikeButton(itemId: itemId, isLiked: item.isLiked),
             ),
           );
+        },
+      ),
+    );
+  }
+}
+
+/// Like button widget - only this rebuilds when the item is liked
+class _LikeButton extends StatelessWidget {
+  final int itemId;
+  final bool isLiked;
+
+  const _LikeButton({
+    required this.itemId,
+    required this.isLiked,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RebuildTracker(
+      name: 'LikeButton_$itemId',
+      child: IconButton(
+        icon: Icon(
+          isLiked ? Icons.favorite : Icons.favorite_border,
+          color: isLiked ? Colors.red : Colors.grey,
+        ),
+        onPressed: () {
+          // ✅ GOOD: Only this button will rebuild when clicked
+          context.read<ItemsProvider>().toggleLike(itemId);
         },
       ),
     );

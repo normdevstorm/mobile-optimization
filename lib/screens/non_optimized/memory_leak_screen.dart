@@ -216,16 +216,25 @@ class _MemoryLeakScreenState extends State<MemoryLeakScreen>
                 ),
               ),
               Expanded(
-                child: ListView.builder(
-                  itemCount: _allItems.length,
-                  itemBuilder: (context, index) {
-                    return _MemoryLeakyItem(
-                      item: _allItems[index],
-                      animationController: _getAnimationController(index),
-                    );
-                  },
-                ),
-              ),
+                  child: ListView(
+                children: _allItems
+                    .map(
+                      (item) => _MemoryLeakyItem(
+                        item: item,
+                        animationController: _getAnimationController(item.id),
+                      ),
+                    )
+                    .toList(),
+              )
+                  // itemCount: _allItems.length,
+                  // itemBuilder: (context, index) {
+                  //   return _MemoryLeakyItem(
+                  //     item: _allItems[index],
+                  //     animationController: _getAnimationController(index),
+                  //   );
+                  // },
+                  // ),
+                  ),
             ],
           ),
           const RebuildStatsOverlay(),

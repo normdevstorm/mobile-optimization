@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/comparison/comparison_dashboard.dart';
 import 'screens/non_optimized/heavy_list_screen.dart';
-import 'screens/optimized/optimized_list_screen.dart';
+import 'screens/non_optimized/eager_loading_screen.dart';
+import 'screens/optimized/lazy_loading_screen.dart';
 import 'screens/non_optimized/heavy_image_list_screen.dart';
 import 'screens/optimized/optimized_image_list_screen.dart';
 import 'screens/non_optimized/inefficient_state_screen.dart';
@@ -15,6 +16,8 @@ import 'screens/non_optimized/blocking_computation_screen.dart' as blocking;
 import 'screens/optimized/optimized_computation_screen.dart' as optimized;
 import 'screens/non_optimized/memory_leak_screen.dart' as memory_leak;
 import 'screens/optimized/optimized_memory_screen.dart' as optimized_memory;
+import 'screens/non_optimized/uncached_image_screen.dart';
+import 'screens/optimized/cached_image_screen.dart';
 import 'services/performance_monitor_service.dart';
 import 'providers/items_provider.dart';
 
@@ -57,7 +60,8 @@ class MyApp extends StatelessWidget {
           '/': (context) => const HomeScreen(),
           '/comparison': (context) => const ComparisonDashboard(),
           '/list-non-optimized': (context) => const HeavyListScreen(),
-          '/list-optimized': (context) => const OptimizedListScreen(),
+          '/list-eager-non-optimized': (context) => const EagerLoadingScreen(),
+          '/list-lazy-optimized': (context) => const LazyLoadingScreen(),
           '/image-non-optimized': (context) => const HeavyImageListScreen(),
           '/image-optimized': (context) => const OptimizedImageListScreen(),
           '/state-non-optimized': (context) => const InefficientStateScreen(),
@@ -74,6 +78,9 @@ class MyApp extends StatelessWidget {
               const memory_leak.MemoryLeakScreen(),
           '/memory-optimized': (context) =>
               const optimized_memory.OptimizedMemoryScreen(),
+          '/image-cache-non-optimized': (context) =>
+              const UncachedImageScreen(),
+          '/image-cache-optimized': (context) => const CachedImageScreen(),
         },
       ),
     );

@@ -4,8 +4,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 /// Categories for different optimization techniques
 enum OptimizationCategory {
-  listRendering('List Rendering', 'ListView optimization techniques'),
-  imageLoading('Image Loading', 'Image caching and compression'),
+  listRendering('List Rendering', 'Lazy vs Eager loading'),
+  imageCaching('Image Caching', 'Network image caching strategies'),
   networkCalls('Network Calls', 'API request optimization'),
   memoryManagement('Memory Management', 'Memory leak prevention'),
   stateManagement('State Management', 'Efficient state updates'),
@@ -169,9 +169,9 @@ class _HomeScreenState extends State<HomeScreen> {
         icon = Icons.list;
         color = Colors.blue;
         break;
-      case OptimizationCategory.imageLoading:
-        icon = Icons.image;
-        color = Colors.green;
+      case OptimizationCategory.imageCaching:
+        icon = Icons.cached;
+        color = Colors.teal;
         break;
       case OptimizationCategory.networkCalls:
         icon = Icons.cloud;
@@ -352,10 +352,13 @@ class _HomeScreenState extends State<HomeScreen> {
     String route = '';
     switch (category) {
       case OptimizationCategory.listRendering:
-        route = isOptimized ? '/list-optimized' : '/list-non-optimized';
+        route =
+            isOptimized ? '/list-lazy-optimized' : '/list-eager-non-optimized';
         break;
-      case OptimizationCategory.imageLoading:
-        route = isOptimized ? '/image-optimized' : '/image-non-optimized';
+      case OptimizationCategory.imageCaching:
+        route = isOptimized
+            ? '/image-cache-optimized'
+            : '/image-cache-non-optimized';
         break;
       case OptimizationCategory.networkCalls:
         route = isOptimized ? '/network-optimized' : '/network-non-optimized';
