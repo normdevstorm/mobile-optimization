@@ -6,10 +6,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 enum OptimizationCategory {
   listRendering('List Rendering', 'Lazy vs Eager loading'),
   imageCaching('Image Caching', 'Network image caching strategies'),
-  networkCalls('Network Calls', 'API request optimization'),
-  memoryManagement('Memory Management', 'Memory leak prevention'),
+  repaintBoundary('RepaintBoundary', 'Rebuild optimization with boundaries'),
+  // networkCalls('Network Calls', 'API request optimization'),
+  // memoryManagement('Memory Management', 'Memory leak prevention'),
   stateManagement('State Management', 'Efficient state updates'),
-  animations('Animations', 'Smooth animation performance'),
   buildOptimization('Build Optimization', 'Widget rebuild optimization'),
   asyncIsolate('Isolate & Async', 'Blocking vs Non-blocking computations');
 
@@ -173,21 +173,21 @@ class _HomeScreenState extends State<HomeScreen> {
         icon = Icons.cached;
         color = Colors.teal;
         break;
-      case OptimizationCategory.networkCalls:
-        icon = Icons.cloud;
-        color = Colors.orange;
+      case OptimizationCategory.repaintBoundary:
+        icon = Icons.border_all;
+        color = Colors.indigo;
         break;
-      case OptimizationCategory.memoryManagement:
-        icon = Icons.memory;
-        color = Colors.purple;
-        break;
+      // case OptimizationCategory.networkCalls:
+      //   icon = Icons.cloud;
+      //   color = Colors.orange;
+      //   break;
+      // case OptimizationCategory.memoryManagement:
+      //   icon = Icons.memory;
+      //   color = Colors.purple;
+      //   break;
       case OptimizationCategory.stateManagement:
         icon = Icons.settings_backup_restore;
         color = Colors.teal;
-        break;
-      case OptimizationCategory.animations:
-        icon = Icons.animation;
-        color = Colors.pink;
         break;
       case OptimizationCategory.buildOptimization:
         icon = Icons.build;
@@ -327,15 +327,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: const Text('Optimized'),
           ),
-          // Add isolate option for animations
-          if (category == OptimizationCategory.animations)
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, '/animation-isolate-optimized');
-              },
-              child: const Text('With Isolates'),
-            ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
@@ -360,18 +351,19 @@ class _HomeScreenState extends State<HomeScreen> {
             ? '/image-cache-optimized'
             : '/image-cache-non-optimized';
         break;
-      case OptimizationCategory.networkCalls:
-        route = isOptimized ? '/network-optimized' : '/network-non-optimized';
+      case OptimizationCategory.repaintBoundary:
+        route = isOptimized
+            ? '/repaint-boundary-optimized'
+            : '/repaint-boundary-non-optimized';
         break;
-      case OptimizationCategory.memoryManagement:
-        route = isOptimized ? '/memory-optimized' : '/memory-non-optimized';
-        break;
+      // case OptimizationCategory.networkCalls:
+      //   route = isOptimized ? '/network-optimized' : '/network-non-optimized';
+      //   break;
+      // case OptimizationCategory.memoryManagement:
+      //   route = isOptimized ? '/memory-optimized' : '/memory-non-optimized';
+      //   break;
       case OptimizationCategory.stateManagement:
         route = isOptimized ? '/state-optimized' : '/state-non-optimized';
-        break;
-      case OptimizationCategory.animations:
-        route =
-            isOptimized ? '/animation-optimized' : '/animation-non-optimized';
         break;
       case OptimizationCategory.buildOptimization:
         route = isOptimized ? '/build-optimized' : '/build-non-optimized';

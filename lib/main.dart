@@ -9,15 +9,14 @@ import 'screens/non_optimized/heavy_image_list_screen.dart';
 import 'screens/optimized/optimized_image_list_screen.dart';
 import 'screens/non_optimized/inefficient_state_screen.dart';
 import 'screens/optimized/efficient_state_screen.dart';
-import 'screens/non_optimized/janky_animation_screen.dart';
-import 'screens/optimized/smooth_animation_screen.dart';
-import 'screens/optimized/isolate_optimized_animation_screen.dart';
 import 'screens/non_optimized/blocking_computation_screen.dart' as blocking;
 import 'screens/optimized/optimized_computation_screen.dart' as optimized;
 import 'screens/non_optimized/memory_leak_screen.dart' as memory_leak;
 import 'screens/optimized/optimized_memory_screen.dart' as optimized_memory;
 import 'screens/non_optimized/uncached_image_screen.dart';
 import 'screens/optimized/cached_image_screen.dart';
+import 'screens/non_optimized/repaint_boundary_non_optimized_screen.dart';
+import 'screens/optimized/repaint_boundary_optimized_screen.dart';
 import 'services/performance_monitor_service.dart';
 import 'providers/items_provider.dart';
 
@@ -66,10 +65,6 @@ class MyApp extends StatelessWidget {
           '/image-optimized': (context) => const OptimizedImageListScreen(),
           '/state-non-optimized': (context) => const InefficientStateScreen(),
           '/state-optimized': (context) => const EfficientStateScreen(),
-          '/animation-non-optimized': (context) => const JankyAnimationScreen(),
-          '/animation-optimized': (context) => const SmoothAnimationScreen(),
-          '/animation-isolate-optimized': (context) =>
-              const IsolateOptimizedAnimationScreen(),
           '/computation-blocking': (context) =>
               const blocking.BlockingComputationScreen(),
           '/computation-optimized': (context) =>
@@ -81,6 +76,10 @@ class MyApp extends StatelessWidget {
           '/image-cache-non-optimized': (context) =>
               const UncachedImageScreen(),
           '/image-cache-optimized': (context) => const CachedImageScreen(),
+          '/repaint-boundary-non-optimized': (context) =>
+              const RepaintBoundaryNonOptimizedScreen(),
+          '/repaint-boundary-optimized': (context) =>
+              const RepaintBoundaryOptimizedScreen(),
         },
       ),
     );
